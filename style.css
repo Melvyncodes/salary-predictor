@@ -1,0 +1,9 @@
+* { box-sizing: border-box }
+body { background: #f7f5ec; color: #193e37; font: 1rem/1.55 system-ui; margin: 0; min-width: 300px }
+main { max-width: 40rem; margin: auto; padding: 2rem }
+h1 { font-family: Georgia, serif; line-height: 1.1 }
+label { display: block; margin: 1rem 0 }
+input, select, button { font: inherit; padding: .4rem .65rem; max-width: 100% }
+button { background: #19574b; color: white; border-radius: .3rem; cursor: pointer }
+li { margin: .75rem 0; overflow-wrap: anywhere }
+a { color: #134e82; margin-right: .6rem }
