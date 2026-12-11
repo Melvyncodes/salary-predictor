@@ -7,3 +7,4 @@ input, select, button { font: inherit; padding: .4rem .65rem; max-width: 100% }
 button { background: #19574b; color: white; border-radius: .3rem; cursor: pointer }
 li { margin: .75rem 0; overflow-wrap: anywhere }
 a { color: #134e82; margin-right: .6rem }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
