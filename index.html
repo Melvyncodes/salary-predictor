@@ -2,15 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Salary Notebook</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
   <main>
-    <h1>Salary Notebook</h1>
-    <p>Explore advertised pay for tech jobs in Nigeria. Compare the typical monthly salary for a role and see it in your preferred currency.</p>
+    <header>
+      <h1>Salary Notebook</h1>
+      <p>Compare advertised tech pay in Nigeria.</p>
+    </header>
     <form id="estimate">
       <label>Role <select id="role" required></select></label>
       <label>Years of experience <input id="years" type="number" min="0" max="50" step="0.1" value="4" required></label>
@@ -19,17 +21,26 @@
     </form>
     <p role="status" id="status" class="visually-hidden"></p>
     <section id="result" aria-labelledby="role-title" hidden>
-      <h2 id="role-title"></h2>
-      <p><strong id="monthly"></strong><br><span id="yearly"></span></p>
-      <p id="band"></p>
-      <p id="conversion" hidden></p>
-      <p id="rate-note" role="status" hidden></p>
-      <h3>Experience comparison</h3>
-      <p id="experience"></p>
-      <p>The experience comparison uses all tracked roles. This notebook groups experience as under 3 years, 3 to under 6, and 6 or more.</p>
+      <div class="benchmark">
+        <h2 id="role-title"></h2>
+        <p class="primary" id="monthly"></p>
+        <p class="secondary" id="yearly"></p>
+        <div class="range">
+          <h3>Middle half of advertised monthly pay</h3>
+          <div class="track" aria-hidden="true"><span id="median-marker"></span></div>
+          <div class="bounds"><span id="range-low"></span><span id="range-high"></span></div>
+        </div>
+        <p id="conversion" hidden></p>
+        <p id="rate-note" role="status" hidden></p>
+      </div>
+      <aside class="experience">
+        <h3>Experience comparison</h3>
+        <p id="experience"></p>
+        <p class="secondary">Across all tracked roles. Under 3 years is junior, 3 to under 6 is mid-level, and 6 or more is senior.</p>
+      </aside>
     </section>
     <footer>
-      <p><a id="source" href="https://www.instreamiq.com/market-report/2026/november/employers">InStreamIQ Nigeria hiring report, November 2026</a>. Figures cover postings that disclosed pay. Some roles use a three-month sample.</p>
+      <p><a id="source" href="https://www.instreamiq.com/market-report/2026/november/employers">InStreamIQ Nigeria hiring report, November 2026</a>. Figures cover jobs that disclosed pay. Some roles use three months of postings.</p>
       <p id="older-data" hidden>This salary snapshot is over four months old. Check a newer report when comparing current offers.</p>
       <p><a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p>
     </footer>

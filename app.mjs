@@ -54,7 +54,9 @@ async function renderEstimate() {
   document.querySelector('#role-title').textContent = roleInput.value;
   document.querySelector('#monthly').textContent = `${money(median)} per month`;
   document.querySelector('#yearly').textContent = `${money(median * 12)} per year at the same monthly rate`;
-  document.querySelector('#band').textContent = `Middle half of advertised monthly pay: ${money(low)}–${money(high)}.`;
+  document.querySelector('#range-low').textContent = money(low);
+  document.querySelector('#range-high').textContent = money(high);
+  document.querySelector('#median-marker').style.left = `${high === low ? 50 : (median - low) / (high - low) * 100}%`;
   document.querySelector('#experience').textContent = `${level}: ${money(levelMedian)} per month across all tracked roles (${money(levelLow)}–${money(levelHigh)} for the middle half).`;
   results.hidden = false;
   status.textContent = `Estimate ready for ${roleInput.value}.`;
@@ -83,4 +85,5 @@ document.querySelector('#estimate').addEventListener('submit', event => {
   renderEstimate();
 });
 currencyInput.addEventListener('change', renderEstimate);
+roleInput.addEventListener('change', renderEstimate);
 renderEstimate();

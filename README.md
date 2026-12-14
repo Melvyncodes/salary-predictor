@@ -26,3 +26,7 @@ node --test model.test.mjs
 ```
 
 The tests cover sourced role figures, experience boundaries, invalid inputs, benchmark age, and conversion responses using stubbed requests. `index.html` defines the form and results, `app.mjs` renders them, and `model.mjs` holds the benchmark and request logic.
+
+## Design reference
+
+[Levels.fyi's Nigeria salary pages](https://www.levels.fyi/t/software-engineer/locations/nigeria) informed the median-first view and the pay range around it. The salary figures still come from the InStreamIQ report cited above.
