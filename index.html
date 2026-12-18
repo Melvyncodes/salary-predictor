@@ -1,49 +1,43 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Salary Notebook</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-</head>
-<body>
-  <main>
-    <header>
-      <h1>Salary Notebook</h1>
-      <p>Compare advertised tech pay in Nigeria.</p>
-    </header>
-    <form id="estimate">
-      <label>Role <select id="role" required></select></label>
-      <label>Years of experience <input id="years" type="number" min="0" max="50" step="0.1" value="4" required></label>
-      <label>Display currency <select id="currency" required></select></label>
-      <button type="submit">Estimate salary</button>
-    </form>
-    <p role="status" id="status" class="visually-hidden"></p>
-    <section id="result" aria-labelledby="role-title" hidden>
-      <div class="benchmark">
-        <h2 id="role-title"></h2>
-        <p class="primary" id="monthly"></p>
-        <p class="secondary" id="yearly"></p>
-        <div class="range">
-          <h3>Middle half of advertised monthly pay</h3>
-          <div class="track" aria-hidden="true"><span id="median-marker"></span></div>
-          <div class="bounds"><span id="range-low"></span><span id="range-high"></span></div>
-        </div>
-        <p id="conversion" hidden></p>
-        <p id="rate-note" role="status" hidden></p>
-      </div>
-      <aside class="experience">
-        <h3>Experience comparison</h3>
-        <p id="experience"></p>
-        <p class="secondary">Across all tracked roles. Under 3 years is junior, 3 to under 6 is mid-level, and 6 or more is senior.</p>
-      </aside>
-    </section>
-    <footer>
-      <p><a id="source" href="https://www.instreamiq.com/market-report/2026/november/employers">InStreamIQ Nigeria hiring report, November 2026</a>. Figures cover jobs that disclosed pay. Some roles use three months of postings.</p>
-      <p id="older-data" hidden>This salary snapshot is over four months old. Check a newer report when comparing current offers.</p>
-      <p><a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p>
-    </footer>
-  </main>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary Notebook · US pay model</title>
+<link rel="stylesheet" href="./predict.css">
+<script type="module" src="./predict-ui.mjs"></script>
+<main>
+  <nav aria-label="Notebook editions"><span aria-current="page">US prediction model</span><a href="./nigeria-benchmark.html">Nigeria pay benchmark</a></nav>
+  <header>
+    <p class="label">COMPENSATION STUDY · 01</p>
+    <h1>Salary Notebook</h1>
+    <p>Estimate annual USD pay for selected full-time data roles at US employers. Compare the estimate with a range checked against a later year of data.</p>
+  </header>
+  <section class="bench" aria-label="Explore the model">
+    <div class="inputs">
+      <h2>Role profile</h2>
+      <label for="role">Job title</label><select id="role"></select>
+      <label for="level">Experience level</label><select id="level"></select>
+      <label for="arrangement">Work arrangement</label><select id="arrangement"></select>
+      <p class="note">Only combinations with at least 30 matching training records are offered.</p>
+    </div>
+    <div id="result" role="status" aria-atomic="true" hidden>
+      <p class="label">PREDICTED ANNUAL PAY</p>
+      <p class="hero" id="prediction"></p>
+      <p><strong id="interval"></strong><br><span class="sub">Empirical salary range</span></p>
+      <p class="sub" id="support"></p>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to run this model locally in your browser.</noscript>
+  <section aria-labelledby="validation">
+    <h2 id="validation">How it performed in 2025</h2>
+    <dl class="stats">
+      <div><dt>Model mean absolute error</dt><dd id="mae"></dd></div>
+      <div><dt>Baseline mean absolute error</dt><dd id="baseline"></dd></div>
+      <div><dt>Actual salaries inside the range</dt><dd id="coverage"></dd></div>
+    </dl>
+    <p>Evaluated <strong id="test-n"></strong> of <strong id="eligible"></strong> 2025 records with one of the modeled titles; unsupported combinations were not scored. The baseline always predicts the training median.</p>
+    <p>Ridge regression learned from 2021–2023 records. The range uses errors in 2024, and 2025 was held out. This historical sample is not a representative survey or a personal salary promise.</p>
+    <p><a href="https://github.com/foorilla/ai-jobs-net-salaries/tree/29a9fb9f5929ac1e1641547aa6cf902a890a8c6e">Data: aijobs.net Global AI, ML, Data Science Salary Index (CC0)</a> · <a href="https://github.com/Melvyncodes/salary-predictor#method">Methods and reproduction</a></p>
+  </section>
+</main>
 </html>

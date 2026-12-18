@@ -1,32 +1,25 @@
 # Salary Notebook
 
-Compare advertised monthly pay for seven tech roles in Nigeria. The notebook shows the median, the middle half of reported salaries, and a yearly equivalent at the same monthly rate. The estimates are based on a dated benchmark of job adverts that disclosed pay.
+[Open the live US salary predictor](https://melvyncodes.github.io/salary-predictor/). Select a title, seniority, and work arrangement to get an annual USD estimate from a fitted model, with an empirical error range. Inference runs in your browser. No account, database, or network AI service is needed.
 
-## Try it
+There is also a separate [Nigeria advertised-pay benchmark](https://melvyncodes.github.io/salary-predictor/nigeria-benchmark.html) based on [InStreamIQ’s November 2026 report](https://www.instreamiq.com/market-report/2026/november/employers). It compares published role/seniority figures, not individual joint predictions. The US model is not converted to or presented as Nigerian pay.
 
-Open the [live notebook](https://melvyncodes.github.io/salary-predictor/) or run this command from the project folder and visit [http://127.0.0.1:8000](http://127.0.0.1:8000):
+## Method
 
-```sh
-python -m http.server 8000 --bind 127.0.0.1
-```
+The model uses the [aijobs.net Global AI, ML, Data Science Salary Index](https://github.com/foorilla/ai-jobs-net-salaries/tree/29a9fb9f5929ac1e1641547aa6cf902a890a8c6e), CC0. The pinned snapshot SHA-256 is `ceea75a58f85f2a8ecb805648b693c9fc541a80a6c3bf7121b53f9ecf6198f03`. The script restricts the records to US-based full-time employees at US employers reporting USD, keeps annual USD amounts $20,000–$1,000,000, removes exactly duplicated source rows, then retains titles with at least 220 records in 2021–2023. These preprocessing rules describe the analyzed sample, not the wider market.
 
-Choose **Data Analyst** and enter **4** years. The role median is **₦325,000 per month**, with a middle-half range of **₦200,000–₦562,500**. The separate mid-level comparison across tracked roles is **₦337,500 per month**. The role figure stays the same when you change years because the source publishes separate role and seniority tables.
+| Stage | Years | Rows used |
+| --- | --- | ---: |
+| Fit | 2021–2023 | 3,144 |
+| Calibrate the error band | 2024 | 7,509 |
+| Held-out evaluation | 2025 | 7,675 |
 
-## Data and currency
+One-hot encode title, publisher seniority code, and work arrangement; fit Ridge (alpha 10) to log salary. Exponentiating gives a typical-pay estimate, not an arithmetic mean. The browser scores profiles with at least 30 training examples. The global error band is a multiplicative factor derived from the 80th percentile absolute log error on the 2024 supported profiles. It is not a confidence interval or calibrated for every segment.
 
-- The salary benchmark is the [InStreamIQ November 2026 Nigeria Tech Hiring Report](https://www.instreamiq.com/market-report/2026/november/employers). The report extends some role samples to three months when few November listings disclose pay. Its figures describe advertised offers from the tracked postings.
-- The experience comparison maps under 3 years to Junior, 3 to under 6 to Mid-level, and 6 or more to Senior. Those cutoffs belong to the notebook. The comparison shows published pay by seniority across roles.
-- Naira results work with no network request after the page loads. Choose another currency to get an approximate conversion from the latest available [ExchangeRate-API reference rates](https://www.exchangerate-api.com/docs/free). The conversion is still for the Nigerian market. Its reference date appears on the page. Only the currency request goes to the API.
-- Update the dated role and seniority tables in `model.mjs` together when importing a newer report. The UI flags a benchmark older than 120 days. Exchange rates refresh separately and are rejected when older than seven days.
+On the 2025 holdout for supported profiles (7,675 of 8,026 otherwise eligible rows with a modeled job title), the model MAE was **$47,034** vs **$54,534** for the training median. Median absolute error was $35,937; the range covered **80.9%**. No tuning based on 2025 labels. The source has no employer/employee IDs, so recurring listings across years cannot be reliably excluded. Coverage is sample-level and can drift; geography within the US, employer, stock compensation, and source selection all limit interpretation.
 
-## Tests
+## Reproduce
 
-```sh
-node --test model.test.mjs
-```
-
-The tests cover sourced role figures, experience boundaries, invalid inputs, benchmark age, and conversion responses using stubbed requests. `index.html` defines the form and results, `app.mjs` renders them, and `model.mjs` holds the benchmark and request logic.
-
-## Design reference
-
-[Levels.fyi's Nigeria salary pages](https://www.levels.fyi/t/software-engineer/locations/nigeria) informed the median-first view and the pay range around it. The salary figures still come from the InStreamIQ report cited above.
+- Browser: run `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/`.
+- Training: install `requirements-model.txt` in a virtual environment; run `python train.py --out prediction-artifact.mjs`. Pass `--csv` to use a downloaded copy of the pinned source. The script tests estimator/export parity before writing.
+- JS checks: `node --test` covers the prediction artifact and original benchmark.
